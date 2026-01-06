@@ -1,0 +1,92 @@
+Entities and Attributes
+
+1. User
+
+Represents a Spotify user who can create playlists, follow artists, and listen to songs.
+Attributes:
+
+user_id (PK) → unique identifier
+name
+email → unique
+password (encrypted)
+subscription_type (Free / Premium)
+created_at
+
+PK ensures uniqueness.
+Email can have a unique constraint to prevent duplicates.
+
+2. Artist
+
+Represents music creators.
+Attributes:
+artist_id (PK)
+artist_name
+genre
+country
+
+One artist can release multiple albums or singles.
+
+3. Album
+
+Represents a collection of songs.
+Attributes:
+album_id (PK)
+album_name
+release_date
+artist_id (FK → Artist)
+
+Each album is linked to one artist.
+Helps avoid redundancy by grouping songs together.
+
+4. Song
+
+Represents individual songs.
+Attributes:
+song_id (PK)
+title
+duration
+language
+album_id (FK → Album)
+
+Songs can belong to an album or exist as singles (optional null album_id).
+
+5. Playlist
+
+Users can create playlists containing multiple songs.
+Attributes:
+playlist_id (PK)
+playlist_name
+created_at
+user_id (FK → User)
+
+Many-to-many with songs → resolved with Playlist_Song associative table.
+
+6. Playlist_Song (Associative Entity)
+
+Resolves M:N relationship between Playlist and Song.
+Attributes:
+playlist_song_id (PK)
+playlist_id (FK → Playlist)
+song_id (FK → Song)
+added_at
+
+7. User_Song (Listening History)
+
+Tracks which songs a user has listened to.
+Attributes:
+user_song_id (PK)
+user_id (FK → User)
+song_id (FK → Song)
+last_played
+play_count
+
+Enables features like recently played, top songs, and analytics.
+
+Relationships
+
+Relationship	Type	Notes
+User → Playlist	1:N	A user can create many playlists
+Playlist ↔ Song	M:N	Many playlists can contain many songs → Playlist_Song resolves it
+Artist → Album	1:N	An artist can have multiple albums
+Album → Song	1:N	Album contains multiple songs
+User ↔ Song	M:N	Many users listen to many songs → User_Song resolves it
